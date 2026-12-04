@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>お客様のログイン（会員）の機能追加</title>
+    <style>
+      :root {
+        --bg: #f5f6f8;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --accent: #2563eb;
+        --note-bg: #fff7ed;
+        --note-line: #fdba74;
+        --place-bg: #eef2f7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111827;
+          --card: #1f2937;
+          --text: #f3f4f6;
+          --muted: #9ca3af;
+          --line: #374151;
+          --accent: #60a5fa;
+          --note-bg: #2a1f14;
+          --note-line: #b45309;
+          --place-bg: #111827;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI',
+          sans-serif;
+        line-height: 1.8;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 40px 16px 56px;
+      }
+      header {
+        margin-bottom: 24px;
+      }
+      .date {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      h1 {
+        margin: 4px 0 0;
+        font-size: 24px;
+        line-height: 1.5;
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-bottom: 16px;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+      h3 {
+        margin: 28px 0 8px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        font-size: 16px;
+      }
+      h2 + h3 {
+        margin-top: 12px;
+        padding-top: 0;
+        border-top: 0;
+      }
+      p {
+        margin: 0 0 8px;
+      }
+      ul,
+      ol {
+        margin: 0;
+        padding-left: 1.3em;
+      }
+      li + li {
+        margin-top: 6px;
+      }
+      li > ul {
+        margin-top: 6px;
+      }
+      .toc {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+      .note {
+        background: var(--note-bg);
+        border: 1px solid var(--note-line);
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin: 12px 0;
+      }
+      strong {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .note strong {
+        color: inherit;
+      }
+      .reason {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      /* 写真。上の1行が「どこの画面か」 */
+      figure {
+        margin: 14px 0 22px;
+      }
+      figcaption {
+        display: inline-block;
+        margin-bottom: 6px;
+        padding: 1px 10px;
+        border-radius: 999px;
+        background: var(--place-bg);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      /* スマホの画面は、実物に近い幅で出す。2枚は横に並べる */
+      .phone {
+        max-width: 300px;
+      }
+      .phones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+      }
+      .phones figure {
+        flex: 0 1 300px;
+      }
+      .narrow {
+        max-width: 560px;
+      }
+      /* メール。件名などは文字で、本文は写真で出す */
+      .mail-head {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .mail-head b {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="date">2026年12月4日</p>
+        <h1>お客様のログイン（会員）の機能を追加しました</h1>
+      </header>
+
+      <section>
+        <h2>できるようになったこと</h2>
+        <ul>
+          <li>お客様が Google のアカウントでログインできます。ログインしなくても、今までどおり購入できます。</li>
+          <li>お気に入りがアカウントに保存され、ほかの端末でも同じものが見られます。</li>
+          <li>売り切れの商品の再入荷を、メールで受け取れます。</li>
+          <li>マイページで購入履歴を見られます。次の注文では、前回の配送先が最初から入ります。</li>
+          <li>欲しい商品を、店にリクエストできます。</li>
+          <li>管理画面に「会員」と「商品リクエスト」が増えました。</li>
+        </ul>
+        <p class="toc" style="margin-top: 12px">
+          スタッフの作業は「<a href="#ops">運用手順</a>」にまとめています。
+        </p>
+      </section>
+
+      <section>
+        <h2>お客様の画面</h2>
+
+        <h3>ログイン</h3>
+        <ul>
+          <li>ヘッダーの♡が、人型のアイコンに替わりました。押すとマイページが開きます。</li>
+          <li>マイページの「Googleでログイン」からログインします。</li>
+          <li>お気に入りは、マイページの中に移りました。</li>
+        </ul>
+        <figure class="phone">
+          <figcaption>お客様の画面 › マイページ（ログイン前）</figcaption>
+          <img
+            src="img/01-mypage-logged-out.webp"
+            width="780"
+            height="1688"
+            alt="ログイン前のマイページ。右上の人型のアイコンと「Googleでログイン」のボタンを赤枠で示している"
+          />
+        </figure>
+
+        <h3>マイページ（ログイン中）</h3>
+        <ul>
+          <li>上から、アカウント・購入履歴・再入荷通知・商品リクエスト・お気に入りが並びます。</li>
+          <li>ヘッダーの人型は、Google のプロフィール写真に替わります。</li>
+          <li>購入履歴に出るのは、ログイン中に注文したものだけです。</li>
+          <li>「再入荷通知」は、待っている商品があるときだけ出ます。</li>
+        </ul>
+        <figure class="phone">
+          <figcaption>お客様の画面 › マイページ（ログイン中）</figcaption>
+          <img
+            src="img/02-mypage-logged-in.webp"
+            width="780"
+            height="4098"
+            loading="lazy"
+            alt="ログイン中のマイページ。アカウント、購入履歴、再入荷通知、商品リクエスト、お気に入りが並んでいる"
+          />
+        </figure>
+
+        <h3>再入荷通知</h3>
+        <ul>
+          <li>売り切れの商品ページに出ます（新品で、受注生産ではない商品）。</li>
+          <li>ログイン前は案内の文、ログイン中は「再入荷をメールで知らせる」のスイッチです。</li>
+          <li>
+            買えるようになると、メールが届きます。送るのは8時〜21時の毎時0分で、夜の分は朝8時に送ります。
+          </li>
+          <li>知らせた商品の再入荷通知は、自動で解除されます。</li>
+        </ul>
+        <div class="phones">
+          <figure>
+            <figcaption>お客様の画面 › 商品ページ（売り切れ・ログイン前）</figcaption>
+            <img
+              src="img/03-item-soldout-logged-out.webp"
+              width="780"
+              height="1688"
+              loading="lazy"
+              alt="売り切れの商品ページ。「売り切れ」のボタンの下の、ログインの案内の文を赤枠で示している"
+            />
+          </figure>
+          <figure>
+            <figcaption>お客様の画面 › 商品ページ（売り切れ・ログイン中）</figcaption>
+            <img
+              src="img/04-item-soldout-logged-in.webp"
+              width="780"
+              height="1688"
+              loading="lazy"
+              alt="売り切れの商品ページ。「再入荷をメールで知らせる」のスイッチを赤枠で示している"
+            />
+          </figure>
+        </div>
+        <figure class="narrow">
+          <figcaption>お客様に届くメール › 再入荷のお知らせ</figcaption>
+          <p class="mail-head">
+            件名: <b>【SKYMSHOP】再入荷のお知らせ</b><br />
+            返信先: support@shop.skym.co.jp
+          </p>
+          <img
+            src="img/14-mail-restock.webp"
+            width="1280"
+            height="822"
+            loading="lazy"
+            alt="再入荷のお知らせのメールの本文"
+          />
+        </figure>
+
+        <h3>商品リクエスト</h3>
+        <ul>
+          <li>マイページの「欲しい商品をリクエストする」から開きます。</li>
+          <li>商品を検索して0件だったときにも、このページへの案内が出ます。</li>
+          <li>1件200字までで、検討中のものは10件までです。</li>
+          <li>
+            状態は「検討中」「ご用意しました」「見送りました」の3つです。検討中のものは、お客様が「取り下げ」で消せます。
+          </li>
+          <li>終わったもの（ご用意しました・見送りました）は、30日で消えます。</li>
+        </ul>
+        <figure class="phone">
+          <figcaption>お客様の画面 › マイページ › 商品リクエスト</figcaption>
+          <img
+            src="img/05-request.webp"
+            width="780"
+            height="1820"
+            loading="lazy"
+            alt="商品リクエストのページ。入力の欄と、検討中・ご用意しました・見送りましたのリクエストが並んでいる"
+          />
+        </figure>
+
+        <h3>配送先の入力</h3>
+        <ul>
+          <li>
+            ログイン中のお客様は、前回の注文の配送先が最初から入ります。
+            <span class="reason">その端末に前の入力が残っているときは、そちらが入ります。</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="ops">
+        <h2>運用手順</h2>
+
+        <h3>商品リクエストが届いたら</h3>
+        <ol>
+          <li>
+            Slack に「🔔 商品リクエストが届きました」が出ます。ダッシュボードにも、未確認が無くなるまでカードが出ます。
+          </li>
+          <li>管理画面の「商品リクエスト」を開きます。</li>
+          <li>リクエストごとに、次のどれかを押します。</li>
+        </ol>
+        <figure>
+          <figcaption>管理画面 › ダッシュボード</figcaption>
+          <img
+            src="img/06-dashboard.webp"
+            width="1944"
+            height="1448"
+            loading="lazy"
+            alt="ダッシュボード。左のメニューの「会員」「商品リクエスト」と、商品リクエストのカード2枚を赤枠で示している"
+          />
+        </figure>
+        <figure>
+          <figcaption>管理画面 › 商品リクエスト</figcaption>
+          <img
+            src="img/07-requests.webp"
+            width="2064"
+            height="2862"
+            loading="lazy"
+            alt="商品リクエストの一覧。メール未送信・未確認・検討中・終わったものの段に分かれている。未確認の行のボタン3つを赤枠で示している"
+          />
+        </figure>
+        <ul>
+          <li>
+            <strong>確認済みにする</strong>：店が見た印です。お客様の画面は「検討中」のままで、ダッシュボードのカードの数が減ります。
+          </li>
+          <li>
+            <strong>商品を結んで知らせる</strong>：用意できたときに押します。商品IDを入れ、出た名前と写真を確かめてから「メールを送る」を押します。
+            <ul>
+              <li>お客様の画面が「ご用意しました」になり、メールが1通届きます。</li>
+              <li>結べるのは、公開中で、今買える商品だけです。</li>
+              <li>送ると、取り消せません。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>見送る</strong>：用意できないときに押します。お客様の画面が「見送りました」になります。メールは送りません。元に戻せません。
+          </li>
+        </ul>
+        <figure class="narrow">
+          <figcaption>管理画面 › 商品リクエスト › 商品を結んで知らせる</figcaption>
+          <img
+            src="img/08-fulfill-dialog.webp"
+            width="1280"
+            height="860"
+            loading="lazy"
+            alt="「商品を結んで知らせる」の枠。商品IDを入れると、商品の写真・名前・公開の状態・在庫が出る"
+          />
+        </figure>
+        <div class="note">
+          <strong>結ぶのは、お客様が書いた商品に当たる商品だけにしてください。</strong>
+          近い色や、代わりの品を勧めるのには使いません。用意できなければ、見送ります。
+          <span class="reason"
+            >メールは「リクエストいただいた商品をご用意しました」と伝えます。違う商品を知らせると、お客様が頼んでいない広告メールになりうるためです。</span
+          >
+          <span class="reason"
+            >同じ名前の新品と中古・委託品があります。枠に出る印を確かめてください。間違えて結んだときは、会員の詳細に出るメールアドレスへ、訂正のメールを手で送ります。</span
+          >
+        </div>
+        <figure class="narrow">
+          <figcaption>お客様に届くメール › リクエストいただいた商品のお知らせ</figcaption>
+          <p class="mail-head">
+            件名: <b>【SKYMSHOP】リクエストいただいた商品のお知らせ</b><br />
+            返信先: support@shop.skym.co.jp
+          </p>
+          <img
+            src="img/15-mail-request.webp"
+            width="1280"
+            height="918"
+            loading="lazy"
+            alt="商品リクエストのお知らせのメールの本文。お客様が書いたリクエストの文も載る"
+          />
+        </figure>
+
+        <h3>「メール未送信」が出たら</h3>
+        <ul>
+          <li>
+            メールを送れなかったリクエストは、「メール未送信」の段に残ります。ダッシュボードにも「メールを送れていない商品リクエストがN件あります」が出ます。
+          </li>
+          <li>
+            行の「メールを送る」を押して、送り直します。<strong>24時間以内</strong>に押してください。
+            <span class="reason">24時間を過ぎると、前のメールが届いていても、もう1通届くことがあるためです。</span>
+          </li>
+          <li>
+            送らないと決めたときは、「メールを送らずに済ませる」を押します。お客様の画面は「ご用意しました」のままです。
+          </li>
+          <li>1日の送信数の上限で断られたときは、朝9時を過ぎてから押します。</li>
+        </ul>
+        <figure>
+          <figcaption>管理画面 › 商品リクエスト（メール未送信の段）</figcaption>
+          <img
+            src="img/09-requests-mail-pending.webp"
+            width="2008"
+            height="402"
+            loading="lazy"
+            alt="「メール未送信」の段。行の右に「メールを送る」と「メールを送らずに済ませる」のボタンがある"
+          />
+        </figure>
+
+        <h3>会員を調べるとき</h3>
+        <ul>
+          <li>管理画面の「会員」を開きます。名前・メールアドレスで検索できます。</li>
+          <li>行を押すと、会員の詳細が開きます。注文・商品リクエスト・再入荷通知・お気に入りが見られます。</li>
+          <li>
+            「商品ごと」に切り替えると、商品ごとのお気に入りと再入荷通知の人数が出ます。仕入れの参考にできます。誰が入れているかは出ません。
+          </li>
+          <li>
+            注文詳細の「お客様情報」に、「会員 #番号」が出ます。押すと会員の詳細が開きます。出るのは、ログイン中に注文されたものだけです。
+          </li>
+        </ul>
+        <figure>
+          <figcaption>管理画面 › 会員</figcaption>
+          <img
+            src="img/10-members.webp"
+            width="2064"
+            height="854"
+            loading="lazy"
+            alt="会員の一覧。検索の欄と、「会員・商品ごと」の切り替えを赤枠で示している"
+          />
+        </figure>
+        <figure>
+          <figcaption>管理画面 › 会員（商品ごと）</figcaption>
+          <img
+            src="img/11-members-products.webp"
+            width="2064"
+            height="1670"
+            loading="lazy"
+            alt="商品ごとの表。商品ごとに、お気に入りと再入荷通知の人数が出る"
+          />
+        </figure>
+        <figure>
+          <figcaption>管理画面 › 注文 › 注文詳細</figcaption>
+          <img
+            src="img/13-order-detail.webp"
+            width="2384"
+            height="1614"
+            loading="lazy"
+            alt="注文詳細。「お客様情報」の中の「会員 #番号」のリンクを赤枠で示している"
+          />
+        </figure>
+
+        <h3>「メールを止めて」と言われたら</h3>
+        <ol>
+          <li>管理画面の「会員」を、メールアドレスで探します。</li>
+          <li>会員の詳細の「お知らせのメールを止める」を押します。</li>
+        </ol>
+        <figure>
+          <figcaption>管理画面 › 会員 › 会員の詳細</figcaption>
+          <img
+            src="img/12-member-detail.webp"
+            width="2064"
+            height="2964"
+            loading="lazy"
+            alt="会員の詳細。アカウント、注文、商品リクエスト、再入荷通知、お気に入りが並ぶ。「お知らせのメールを止める」のボタンを赤枠で示している"
+          />
+        </figure>
+        <ul>
+          <li>
+            <strong>言われたら、すぐ止めてください。</strong>
+            <span class="reason">法律の上で、言われた時点から止める義務があるためです。</span>
+          </li>
+          <li>
+            止まるのは、そのメールアドレスの再入荷通知の全部と、検討中の商品リクエストの全部です。まだ送っていないお知らせのメールも、送りません。お気に入りは残ります。
+          </li>
+          <li>
+            「再入荷のメールだけ止めて」と言われても、全部が止まります。検討中のリクエストが消えたときは、返信でそのことを伝えてください。
+          </li>
+          <li>止めた後は、管理画面からは戻せません。お客様がもう一度設定すれば、また届きます。</li>
+          <li>止めた直後に、1通だけ届くことがあります。</li>
+          <li>一覧に出てこないときは、アドレスの打ち間違いか、そのアドレスの会員がいません。</li>
+        </ul>
+
+        <h3>管理画面ではできないこと</h3>
+        <ul>
+          <li>「アカウントを消してほしい」「登録されている情報を見せてほしい」は、開発の担当へ回してください。</li>
+          <li>「ほかの端末のログインを切ってほしい」も、開発の担当へ回してください。</li>
+        </ul>
+
+        <h3>よくあるお問い合わせ</h3>
+        <ul>
+          <li>
+            <strong>ログインできない</strong>：Instagram・LINE・Facebook・X のアプリの中で開いたページでは、Google
+            のログインができません。Safari や Chrome で開き直してもらってください。マイページにも同じ案内が出ます。
+          </li>
+          <li>
+            <strong>お気に入りが消えた</strong>：ログアウトすると、その端末のお気に入りは空になります。アカウントには残っているので、ログインし直すと戻ります。
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>その他の変更</h2>
+        <ul>
+          <li>
+            <strong>プライバシーポリシー</strong>：ログインで Google
+            から受け取る情報（お名前・メールアドレス・プロフィール写真・Google アカウントの
+            ID）と、その使い道を足しました。あわせて文言を整理しています。
+          </li>
+          <li>
+            <strong>操作ログ</strong>：会員と商品リクエストの操作は、会員の番号と件数だけが残ります。お名前・メールアドレス・商品名は残りません。
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
